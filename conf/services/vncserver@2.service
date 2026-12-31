@@ -1,0 +1,16 @@
+[Unit]
+Description=TigerVNC sur le display :%i
+After=network.target
+
+[Service]
+Type=simple
+User=swagck
+Group=swagck
+WorkingDirectory=/home/swagck
+ExecStartPre=-/usr/bin/vncserver -kill :%i
+ExecStartPre=-/bin/rm -f /tmp/.X%i-lock /tmp/.X11-unix/X%i
+ExecStart=/usr/bin/vncserver :%i -fg -localhost yes -geometry 1280x800 -depth 24
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

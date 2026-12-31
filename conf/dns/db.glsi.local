@@ -1,0 +1,14 @@
+$TTL    604800
+@   IN  SOA srv-glsi.glsi.local. admin.glsi.local. (
+           2026122401 604800 86400 2419200 604800 )
+@              IN  NS   srv-glsi.glsi.local.
+srv-glsi       IN  A    192.168.50.10
+dns            IN  A    192.168.50.10
+dhcp           IN  A    192.168.50.10
+fichiers       IN  A    192.168.50.10
+projets        IN  A    192.168.50.10
+comptabilite   IN  A    192.168.50.10
+administratif  IN  A    192.168.50.10
+cli-linux      IN  A    192.168.50.50
+cli-linux2     IN  A    192.168.50.51
+pcdirection    IN  A    192.168.50.60
