@@ -1,0 +1,11 @@
+[Unit]
+Description=DNS glsi.local sur ZeroTier
+After=zerotier-one.service systemd-resolved.service
+Wants=zerotier-one.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'for i in $$(seq 1 40); do ip -4 addr show ztfcax6p7f | grep -q 192.168.50. && break; sleep 2; done; resolvectl dns ztfcax6p7f 192.168.50.10 && resolvectl domain ztfcax6p7f glsi.local'
+
+[Install]
+WantedBy=multi-user.target

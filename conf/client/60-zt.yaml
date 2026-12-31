@@ -1,0 +1,11 @@
+network:
+  version: 2
+  ethernets:
+    ztfcax6p7f:
+      renderer: networkd
+      dhcp4: true
+      dhcp-identifier: mac
+      optional: true
+      dhcp4-overrides:
+        use-routes: false
+        use-domains: true
